@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tâches bloquées – Gestion de projet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="tasks.css">
+</head>
+<body>
+
+<div class="page-header">
+    <h1>Tâches bloquées</h1>
+    <p>Gestion de projet — vue filtrée</p>
+</div>
+
+<div class="card">
+
+    <!-- Contrôles de filtrage -->
+    <div class="controls">
+        <div class="control-group">
+            <label for="search-name">Recherche par nom</label>
+            <input type="text" id="search-name" placeholder="Ex : configurer..." />
+        </div>
+        <div class="control-group">
+            <label for="filter-project">Filtrer par projet</label>
+            <select id="filter-project">
+                <option value="">Tous les projets</option>
+            </select>
+        </div>
+        <div class="control-group">
+            <label for="filter-priority">Filtrer par priorité</label>
+            <select id="filter-priority">
+                <option value="">Toutes les priorités</option>
+                <option value="1">P1 — Haute</option>
+                <option value="2">P2 — Moyenne</option>
+                <option value="3">P3 — Basse</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Compteur -->
+    <p class="task-count" id="task-count">0 tâche(s)</p>
+
+    <!-- Tableau -->
+    <table>
+        <thead>
+        <tr>
+            <th>Nom de la tâche</th>
+            <th>Projet</th>
+            <th>Priorité</th>
+            <th>Raison du blocage</th>
+        </tr>
+        </thead>
+        <tbody id="task-tbody"></tbody>
+    </table>
+
+</div>
+
+<script>
+    // ─────────────────────────────────────────────
+    // Données JSON statiques
+    // ─────────────────────────────────────────────
+    const tasks = [
+        {
+            name: "Configurer le serveur",
+            project: "Implémentation Client A",
+            priority: 1,
+            block_reason: "En attente des accès"
+        },
+        {
+            name: "Rédiger la documentation",
+            project: "Projet interne",
+            priority: 3,
+            block_reason: "Manque d'informations"
+        },
+        {
+            name: "Mettre à jour le schéma de données",
+            project: "Implémentation Client B",
+            priority: 2,
+            block_reason: "Décision métier en attente"
+        },
+        {
+            name: "Déployer en staging",
+            project: "Implémentation Client A",
+            priority: 2,
+            block_reason: "Serveur en maintenance"
+        },
+        {
+            name: "Corriger bug login",
+            project: "Projet interne",
+            priority: 1,
+            block_reason: "API indisponible"
+        }
+    ];
+
+    // ─────────────────────────────────────────────
+    // Libellés de priorité
+    // ─────────────────────────────────────────────
+    const PRIORITY_LABELS = {
+        1: "Haute",
+        2: "Moyenne",
+        3: "Basse"
+    };
+
+    // ─────────────────────────────────────────────
+    // Remplir le <select> avec les projets uniques
+    // ─────────────────────────────────────────────
+    function populateProjectFilter() {
+        const select = document.getElementById("filter-project");
+        const projects = [...new Set(tasks.map(t => t.project))];
+
+        projects.forEach(project => {
+            const option = document.createElement("option");
+            option.value = project;
+            option.textContent = project;
+            select.appendChild(option);
+        });
+    }
+
+    // ─────────────────────────────────────────────
+    // Rendu du tableau selon les filtres actifs
+    // ─────────────────────────────────────────────
+    function renderTable() {
+        const searchValue   = document.getElementById("search-name").value.toLowerCase().trim();
+        const projectValue  = document.getElementById("filter-project").value;
+        const priorityValue = document.getElementById("filter-priority").value;
+
+        // Filtrage (les 3 conditions doivent être satisfaites)
+        const filtered = tasks.filter(task => {
+            const matchesName     = task.name.toLowerCase().includes(searchValue);
+            const matchesProject  = projectValue === "" || task.project === projectValue;
+            const matchesPriority = priorityValue === "" || task.priority === parseInt(priorityValue);
+            return matchesName && matchesProject && matchesPriority;
+        });
+
+        // Mise à jour du compteur
+        document.getElementById("task-count").textContent = `${filtered.length} tâche(s)`;
+
+        // Construction des lignes
+        const tbody = document.getElementById("task-tbody");
+        tbody.innerHTML = "";
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `
+          <tr>
+            <td colspan="4" class="empty-state">
+              Aucune tâche ne correspond aux filtres.
+            </td>
+          </tr>`;
+            return;
+        }
+
+        filtered.forEach(task => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+          <td>${task.name}</td>
+          <td>${task.project}</td>
+          <td>
+            <span class="badge badge-${task.priority}">
+              P${task.priority} — ${PRIORITY_LABELS[task.priority]}
+            </span>
+          </td>
+          <td>${task.block_reason}</td>
+        `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    // ─────────────────────────────────────────────
+    // Écouteurs d'événements sur les 3 filtres
+    // ─────────────────────────────────────────────
+    document.getElementById("search-name").addEventListener("input", renderTable);
+    document.getElementById("filter-project").addEventListener("change", renderTable);
+    document.getElementById("filter-priority").addEventListener("change", renderTable);
+
+    // ─────────────────────────────────────────────
+    // Initialisation au chargement de la page
+    // ─────────────────────────────────────────────
+    populateProjectFilter();
+    renderTable();
+</script>
+
+</body>
+</html>

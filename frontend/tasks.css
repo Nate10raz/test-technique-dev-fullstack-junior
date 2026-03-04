@@ -1,0 +1,146 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f4f6f9;
+    color: #1a1d23;
+    padding: 40px 32px;
+    min-height: 100vh;
+}
+
+/* ── Header ── */
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1a1d23;
+}
+
+.page-header p {
+    font-size: 0.82rem;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* ── Card ── */
+.card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* ── Controls ── */
+.controls {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+input[type="text"],
+select {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    padding: 7px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+    color: #1a1d23;
+    outline: none;
+    width: 220px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+    background: #fff;
+}
+
+/* ── Compteur ── */
+.task-count {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 14px;
+}
+
+/* ── Table ── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+thead tr {
+    border-bottom: 2px solid #e5e7eb;
+}
+
+thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #9ca3af;
+}
+
+tbody tr {
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.15s;
+}
+
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #f9fafb; }
+
+td {
+    padding: 12px 14px;
+    vertical-align: middle;
+    color: #374151;
+}
+
+td:first-child {
+    font-weight: 500;
+    color: #1a1d23;
+}
+
+/* ── Badges priorité ── */
+.badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.badge-1 { background: #fee2e2; color: #b91c1c; }
+.badge-2 { background: #fef3c7; color: #92400e; }
+.badge-3 { background: #d1fae5; color: #065f46; }
+
+/* ── Empty state ── */
+.empty-state {
+    text-align: center;
+    padding: 36px;
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
